@@ -1,6 +1,6 @@
 ---
 name: spk-gate-accept
-description: "Run the Spec Kitty accept gate for a completed mission and verify final readiness before merge."
+description: "Run the Spec Kitty accept gate for a completed mission and verify final readiness before consolidation."
 ---
 
 # spk-gate-accept
@@ -17,8 +17,8 @@ mission, or all WPs appear complete.
    command, matching CI, in addition to the test runner. A failed compiler
    command fails the gate; passing behavioral tests are not a substitute.
 4. If accept fails, route to `spk-run-blocked-recovery`.
-5. If accept passes, route to `spk-gate-merge`.
+5. If accept passes, route to `spk-gate-consolidate`.
 
 ## Rule
 
-Accept is not a formality. It is the final pre-merge readiness gate.
+Accept is not a formality. It is the final pre-consolidation readiness gate.

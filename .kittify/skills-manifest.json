@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-06-13T20:28:34.255396+00:00",
-  "updated_at": "2026-11-17T15:35:23.423502+00:00",
+  "updated_at": "2026-11-23T18:15:32.283179+00:00",
   "spec_kitty_version": "2.1.1",
   "entries": [
     {
@@ -70,7 +70,7 @@
       "installed_path": ".claude/skills/spec-kitty-implement-review/references/rejection-loop-checklist.md",
       "installation_class": "native-root-required",
       "agent_key": "claude",
-      "content_hash": "sha256:9a584e5f86a6737e6885814eb3427056968d844b26032d967b6afe61620b48d7",
+      "content_hash": "sha256:4edc8967025e55341252707e9b8be33c0275c3551f9d4c847bff6b82da2bbae6",
       "installed_at": "2026-06-29T16:22:53.500665+00:00",
       "delivery_mode": "copy"
     },
@@ -80,7 +80,7 @@
       "installed_path": ".claude/skills/spec-kitty-mission-review/SKILL.md",
       "installation_class": "native-root-required",
       "agent_key": "claude",
-      "content_hash": "sha256:2251dfad032663269a3a5dc71e5fcd72246de06f2c0e3f746d16e8f3ea5363de",
+      "content_hash": "sha256:9a583d1e3eb7b98f88f17517ab7c2b7c2e34599f0e29d7fe9d337efef1aa9fb3",
       "installed_at": "2026-06-29T16:22:53.504117+00:00",
       "delivery_mode": "copy"
     },
@@ -190,7 +190,7 @@
       "installed_path": ".claude/skills/spec-kitty-runtime-review/SKILL.md",
       "installation_class": "native-root-required",
       "agent_key": "claude",
-      "content_hash": "sha256:254b52d52296aeb1ded110cb5205c9af8a14122f58801228f63b6878a3e6d6c2",
+      "content_hash": "sha256:3e34658d63a4d4ea48a720c4dbe22429b3ad2427752fc42c32ab464d0a7bae69",
       "installed_at": "2026-06-29T16:22:53.521361+00:00",
       "delivery_mode": "copy"
     },
@@ -250,7 +250,7 @@
       "installed_path": ".claude/skills/spk-admin-git-workflow/SKILL.md",
       "installation_class": "native-root-required",
       "agent_key": "claude",
-      "content_hash": "sha256:14d25df8010b9cbea3d3d331a7e97d72725e88ca71c3c2559a66cb02c35c1dea",
+      "content_hash": "sha256:9b84af52e719d8ce0d73d236146b5960f988f6dd21f9d42c6d8821e1a348b24a",
       "installed_at": "2026-06-29T16:22:53.536901+00:00",
       "delivery_mode": "copy"
     },
@@ -280,7 +280,7 @@
       "installed_path": ".claude/skills/spk-gate-accept/SKILL.md",
       "installation_class": "native-root-required",
       "agent_key": "claude",
-      "content_hash": "sha256:7cfca6240817848954ad812c68708aa323a5721cb638ca5bf2996cd224c7cb1a",
+      "content_hash": "sha256:c1986fdfd48fea00694741ff747595b5f39aa240e909e821eb8d9f97ac6a115c",
       "installed_at": "2026-06-29T16:22:53.562810+00:00",
       "delivery_mode": "copy"
     },
@@ -290,7 +290,7 @@
       "installed_path": ".claude/skills/spk-gate-mission-review/SKILL.md",
       "installation_class": "native-root-required",
       "agent_key": "claude",
-      "content_hash": "sha256:93ce4915ef305cd79db59de591c72da02b0bf686865ab803236c2f3cd5f95dcb",
+      "content_hash": "sha256:51586a4f99992f64a2d1f2da1dc359b7fbcb669e103ca452f47cb02d766b6e8a",
       "installed_at": "2026-06-29T16:22:53.566491+00:00",
       "delivery_mode": "copy"
     },
@@ -330,7 +330,7 @@
       "installed_path": ".claude/skills/spk-meta-skill-map/SKILL.md",
       "installation_class": "native-root-required",
       "agent_key": "claude",
-      "content_hash": "sha256:72c20a8753ea5101eeb006dd8994a62dcb462352658edd84336c0c6cfeccbce2",
+      "content_hash": "sha256:d92e174108fbc97fdac5e2866036e96258772ed1f0ac804b4bceb936af69d75d",
       "installed_at": "2026-06-29T16:22:53.574701+00:00",
       "delivery_mode": "copy"
     },
@@ -340,7 +340,7 @@
       "installed_path": ".claude/skills/spk-meta-skill-map/references/spk-skill-map.md",
       "installation_class": "native-root-required",
       "agent_key": "claude",
-      "content_hash": "sha256:83fee1d5b69a1c97a3874fb749e5592fe1226936ef0f394b1fc66923e2f002e2",
+      "content_hash": "sha256:1a826c62d36e0ce618f4b8a854afac0841e472b3f3ba51493a469390ac4d3f82",
       "installed_at": "2026-06-29T16:22:53.574701+00:00",
       "delivery_mode": "copy"
     },
@@ -485,22 +485,12 @@
       "delivery_mode": "copy"
     },
     {
-      "skill_name": "spk-start-first-feature",
-      "source_file": "SKILL.md",
-      "installed_path": ".claude/skills/spk-start-first-feature/SKILL.md",
-      "installation_class": "native-root-required",
-      "agent_key": "claude",
-      "content_hash": "sha256:4dca2ebb1a910ad8afea393d6b65c44a496f0a2991d9c893d17166d4a844b187",
-      "installed_at": "2026-06-29T16:22:53.610199+00:00",
-      "delivery_mode": "copy"
-    },
-    {
       "skill_name": "spk-start-here",
       "source_file": "SKILL.md",
       "installed_path": ".claude/skills/spk-start-here/SKILL.md",
       "installation_class": "native-root-required",
       "agent_key": "claude",
-      "content_hash": "sha256:7a67b6ea1c2ed408e4bf7a5206fdd40b7ba5674cace74ce47d591a3a3395bdb9",
+      "content_hash": "sha256:a7d8c66cad80d889bf682a4acf47112a65b259be1f89b35812eacf601b73f6da",
       "installed_at": "2026-06-29T16:22:53.611997+00:00",
       "delivery_mode": "copy"
     },
@@ -570,7 +560,7 @@
       "installed_path": ".agents/skills/spec-kitty-implement-review/references/rejection-loop-checklist.md",
       "installation_class": "shared-root-capable",
       "agent_key": "codex",
-      "content_hash": "sha256:9a584e5f86a6737e6885814eb3427056968d844b26032d967b6afe61620b48d7",
+      "content_hash": "sha256:4edc8967025e55341252707e9b8be33c0275c3551f9d4c847bff6b82da2bbae6",
       "installed_at": "2026-06-29T16:22:53.646115+00:00",
       "delivery_mode": "copy"
     },
@@ -580,7 +570,7 @@
       "installed_path": ".agents/skills/spec-kitty-mission-review/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "codex",
-      "content_hash": "sha256:2251dfad032663269a3a5dc71e5fcd72246de06f2c0e3f746d16e8f3ea5363de",
+      "content_hash": "sha256:9a583d1e3eb7b98f88f17517ab7c2b7c2e34599f0e29d7fe9d337efef1aa9fb3",
       "installed_at": "2026-06-29T16:22:53.650716+00:00",
       "delivery_mode": "copy"
     },
@@ -690,7 +680,7 @@
       "installed_path": ".agents/skills/spec-kitty-runtime-review/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "codex",
-      "content_hash": "sha256:254b52d52296aeb1ded110cb5205c9af8a14122f58801228f63b6878a3e6d6c2",
+      "content_hash": "sha256:3e34658d63a4d4ea48a720c4dbe22429b3ad2427752fc42c32ab464d0a7bae69",
       "installed_at": "2026-06-29T16:22:53.671294+00:00",
       "delivery_mode": "copy"
     },
@@ -750,7 +740,7 @@
       "installed_path": ".agents/skills/spk-admin-git-workflow/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "codex",
-      "content_hash": "sha256:14d25df8010b9cbea3d3d331a7e97d72725e88ca71c3c2559a66cb02c35c1dea",
+      "content_hash": "sha256:9b84af52e719d8ce0d73d236146b5960f988f6dd21f9d42c6d8821e1a348b24a",
       "installed_at": "2026-06-29T16:22:53.689840+00:00",
       "delivery_mode": "copy"
     },
@@ -780,7 +770,7 @@
       "installed_path": ".agents/skills/spk-gate-accept/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "codex",
-      "content_hash": "sha256:7cfca6240817848954ad812c68708aa323a5721cb638ca5bf2996cd224c7cb1a",
+      "content_hash": "sha256:c1986fdfd48fea00694741ff747595b5f39aa240e909e821eb8d9f97ac6a115c",
       "installed_at": "2026-06-29T16:22:53.707768+00:00",
       "delivery_mode": "copy"
     },
@@ -790,7 +780,7 @@
       "installed_path": ".agents/skills/spk-gate-mission-review/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "codex",
-      "content_hash": "sha256:93ce4915ef305cd79db59de591c72da02b0bf686865ab803236c2f3cd5f95dcb",
+      "content_hash": "sha256:51586a4f99992f64a2d1f2da1dc359b7fbcb669e103ca452f47cb02d766b6e8a",
       "installed_at": "2026-06-29T16:22:53.711316+00:00",
       "delivery_mode": "copy"
     },
@@ -830,7 +820,7 @@
       "installed_path": ".agents/skills/spk-meta-skill-map/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "codex",
-      "content_hash": "sha256:72c20a8753ea5101eeb006dd8994a62dcb462352658edd84336c0c6cfeccbce2",
+      "content_hash": "sha256:d92e174108fbc97fdac5e2866036e96258772ed1f0ac804b4bceb936af69d75d",
       "installed_at": "2026-06-29T16:22:53.722805+00:00",
       "delivery_mode": "copy"
     },
@@ -840,7 +830,7 @@
       "installed_path": ".agents/skills/spk-meta-skill-map/references/spk-skill-map.md",
       "installation_class": "shared-root-capable",
       "agent_key": "codex",
-      "content_hash": "sha256:83fee1d5b69a1c97a3874fb749e5592fe1226936ef0f394b1fc66923e2f002e2",
+      "content_hash": "sha256:1a826c62d36e0ce618f4b8a854afac0841e472b3f3ba51493a469390ac4d3f82",
       "installed_at": "2026-06-29T16:22:53.722805+00:00",
       "delivery_mode": "copy"
     },
@@ -985,22 +975,12 @@
       "delivery_mode": "copy"
     },
     {
-      "skill_name": "spk-start-first-feature",
-      "source_file": "SKILL.md",
-      "installed_path": ".agents/skills/spk-start-first-feature/SKILL.md",
-      "installation_class": "shared-root-capable",
-      "agent_key": "codex",
-      "content_hash": "sha256:4dca2ebb1a910ad8afea393d6b65c44a496f0a2991d9c893d17166d4a844b187",
-      "installed_at": "2026-06-29T16:22:53.758013+00:00",
-      "delivery_mode": "copy"
-    },
-    {
       "skill_name": "spk-start-here",
       "source_file": "SKILL.md",
       "installed_path": ".agents/skills/spk-start-here/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "codex",
-      "content_hash": "sha256:7a67b6ea1c2ed408e4bf7a5206fdd40b7ba5674cace74ce47d591a3a3395bdb9",
+      "content_hash": "sha256:a7d8c66cad80d889bf682a4acf47112a65b259be1f89b35812eacf601b73f6da",
       "installed_at": "2026-06-29T16:22:53.759934+00:00",
       "delivery_mode": "copy"
     },
@@ -1070,7 +1050,7 @@
       "installed_path": ".agents/skills/spec-kitty-implement-review/references/rejection-loop-checklist.md",
       "installation_class": "shared-root-capable",
       "agent_key": "cursor",
-      "content_hash": "sha256:9a584e5f86a6737e6885814eb3427056968d844b26032d967b6afe61620b48d7",
+      "content_hash": "sha256:4edc8967025e55341252707e9b8be33c0275c3551f9d4c847bff6b82da2bbae6",
       "installed_at": "2026-06-29T16:22:53.794910+00:00",
       "delivery_mode": "copy"
     },
@@ -1080,7 +1060,7 @@
       "installed_path": ".agents/skills/spec-kitty-mission-review/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "cursor",
-      "content_hash": "sha256:2251dfad032663269a3a5dc71e5fcd72246de06f2c0e3f746d16e8f3ea5363de",
+      "content_hash": "sha256:9a583d1e3eb7b98f88f17517ab7c2b7c2e34599f0e29d7fe9d337efef1aa9fb3",
       "installed_at": "2026-06-29T16:22:53.799144+00:00",
       "delivery_mode": "copy"
     },
@@ -1190,7 +1170,7 @@
       "installed_path": ".agents/skills/spec-kitty-runtime-review/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "cursor",
-      "content_hash": "sha256:254b52d52296aeb1ded110cb5205c9af8a14122f58801228f63b6878a3e6d6c2",
+      "content_hash": "sha256:3e34658d63a4d4ea48a720c4dbe22429b3ad2427752fc42c32ab464d0a7bae69",
       "installed_at": "2026-06-29T16:22:53.817993+00:00",
       "delivery_mode": "copy"
     },
@@ -1250,7 +1230,7 @@
       "installed_path": ".agents/skills/spk-admin-git-workflow/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "cursor",
-      "content_hash": "sha256:14d25df8010b9cbea3d3d331a7e97d72725e88ca71c3c2559a66cb02c35c1dea",
+      "content_hash": "sha256:9b84af52e719d8ce0d73d236146b5960f988f6dd21f9d42c6d8821e1a348b24a",
       "installed_at": "2026-06-29T16:22:53.830336+00:00",
       "delivery_mode": "copy"
     },
@@ -1280,7 +1260,7 @@
       "installed_path": ".agents/skills/spk-gate-accept/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "cursor",
-      "content_hash": "sha256:7cfca6240817848954ad812c68708aa323a5721cb638ca5bf2996cd224c7cb1a",
+      "content_hash": "sha256:c1986fdfd48fea00694741ff747595b5f39aa240e909e821eb8d9f97ac6a115c",
       "installed_at": "2026-06-29T16:22:53.849441+00:00",
       "delivery_mode": "copy"
     },
@@ -1290,7 +1270,7 @@
       "installed_path": ".agents/skills/spk-gate-mission-review/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "cursor",
-      "content_hash": "sha256:93ce4915ef305cd79db59de591c72da02b0bf686865ab803236c2f3cd5f95dcb",
+      "content_hash": "sha256:51586a4f99992f64a2d1f2da1dc359b7fbcb669e103ca452f47cb02d766b6e8a",
       "installed_at": "2026-06-29T16:22:53.853727+00:00",
       "delivery_mode": "copy"
     },
@@ -1330,7 +1310,7 @@
       "installed_path": ".agents/skills/spk-meta-skill-map/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "cursor",
-      "content_hash": "sha256:72c20a8753ea5101eeb006dd8994a62dcb462352658edd84336c0c6cfeccbce2",
+      "content_hash": "sha256:d92e174108fbc97fdac5e2866036e96258772ed1f0ac804b4bceb936af69d75d",
       "installed_at": "2026-06-29T16:22:53.863366+00:00",
       "delivery_mode": "copy"
     },
@@ -1340,7 +1320,7 @@
       "installed_path": ".agents/skills/spk-meta-skill-map/references/spk-skill-map.md",
       "installation_class": "shared-root-capable",
       "agent_key": "cursor",
-      "content_hash": "sha256:83fee1d5b69a1c97a3874fb749e5592fe1226936ef0f394b1fc66923e2f002e2",
+      "content_hash": "sha256:1a826c62d36e0ce618f4b8a854afac0841e472b3f3ba51493a469390ac4d3f82",
       "installed_at": "2026-06-29T16:22:53.863366+00:00",
       "delivery_mode": "copy"
     },
@@ -1485,22 +1465,12 @@
       "delivery_mode": "copy"
     },
     {
-      "skill_name": "spk-start-first-feature",
-      "source_file": "SKILL.md",
-      "installed_path": ".agents/skills/spk-start-first-feature/SKILL.md",
-      "installation_class": "shared-root-capable",
-      "agent_key": "cursor",
-      "content_hash": "sha256:4dca2ebb1a910ad8afea393d6b65c44a496f0a2991d9c893d17166d4a844b187",
-      "installed_at": "2026-06-29T16:22:53.892353+00:00",
-      "delivery_mode": "copy"
-    },
-    {
       "skill_name": "spk-start-here",
       "source_file": "SKILL.md",
       "installed_path": ".agents/skills/spk-start-here/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "cursor",
-      "content_hash": "sha256:7a67b6ea1c2ed408e4bf7a5206fdd40b7ba5674cace74ce47d591a3a3395bdb9",
+      "content_hash": "sha256:a7d8c66cad80d889bf682a4acf47112a65b259be1f89b35812eacf601b73f6da",
       "installed_at": "2026-06-29T16:22:53.893865+00:00",
       "delivery_mode": "copy"
     },
@@ -1570,7 +1540,7 @@
       "installed_path": ".agents/skills/spec-kitty-implement-review/references/rejection-loop-checklist.md",
       "installation_class": "shared-root-capable",
       "agent_key": "gemini",
-      "content_hash": "sha256:9a584e5f86a6737e6885814eb3427056968d844b26032d967b6afe61620b48d7",
+      "content_hash": "sha256:4edc8967025e55341252707e9b8be33c0275c3551f9d4c847bff6b82da2bbae6",
       "installed_at": "2026-06-29T16:22:53.923800+00:00",
       "delivery_mode": "copy"
     },
@@ -1580,7 +1550,7 @@
       "installed_path": ".agents/skills/spec-kitty-mission-review/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "gemini",
-      "content_hash": "sha256:2251dfad032663269a3a5dc71e5fcd72246de06f2c0e3f746d16e8f3ea5363de",
+      "content_hash": "sha256:9a583d1e3eb7b98f88f17517ab7c2b7c2e34599f0e29d7fe9d337efef1aa9fb3",
       "installed_at": "2026-06-29T16:22:53.927442+00:00",
       "delivery_mode": "copy"
     },
@@ -1690,7 +1660,7 @@
       "installed_path": ".agents/skills/spec-kitty-runtime-review/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "gemini",
-      "content_hash": "sha256:254b52d52296aeb1ded110cb5205c9af8a14122f58801228f63b6878a3e6d6c2",
+      "content_hash": "sha256:3e34658d63a4d4ea48a720c4dbe22429b3ad2427752fc42c32ab464d0a7bae69",
       "installed_at": "2026-06-29T16:22:53.945084+00:00",
       "delivery_mode": "copy"
     },
@@ -1750,7 +1720,7 @@
       "installed_path": ".agents/skills/spk-admin-git-workflow/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "gemini",
-      "content_hash": "sha256:14d25df8010b9cbea3d3d331a7e97d72725e88ca71c3c2559a66cb02c35c1dea",
+      "content_hash": "sha256:9b84af52e719d8ce0d73d236146b5960f988f6dd21f9d42c6d8821e1a348b24a",
       "installed_at": "2026-06-29T16:22:53.959378+00:00",
       "delivery_mode": "copy"
     },
@@ -1780,7 +1750,7 @@
       "installed_path": ".agents/skills/spk-gate-accept/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "gemini",
-      "content_hash": "sha256:7cfca6240817848954ad812c68708aa323a5721cb638ca5bf2996cd224c7cb1a",
+      "content_hash": "sha256:c1986fdfd48fea00694741ff747595b5f39aa240e909e821eb8d9f97ac6a115c",
       "installed_at": "2026-06-29T16:22:53.974334+00:00",
       "delivery_mode": "copy"
     },
@@ -1790,7 +1760,7 @@
       "installed_path": ".agents/skills/spk-gate-mission-review/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "gemini",
-      "content_hash": "sha256:93ce4915ef305cd79db59de591c72da02b0bf686865ab803236c2f3cd5f95dcb",
+      "content_hash": "sha256:51586a4f99992f64a2d1f2da1dc359b7fbcb669e103ca452f47cb02d766b6e8a",
       "installed_at": "2026-06-29T16:22:53.977661+00:00",
       "delivery_mode": "copy"
     },
@@ -1830,7 +1800,7 @@
       "installed_path": ".agents/skills/spk-meta-skill-map/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "gemini",
-      "content_hash": "sha256:72c20a8753ea5101eeb006dd8994a62dcb462352658edd84336c0c6cfeccbce2",
+      "content_hash": "sha256:d92e174108fbc97fdac5e2866036e96258772ed1f0ac804b4bceb936af69d75d",
       "installed_at": "2026-06-29T16:22:53.989190+00:00",
       "delivery_mode": "copy"
     },
@@ -1840,7 +1810,7 @@
       "installed_path": ".agents/skills/spk-meta-skill-map/references/spk-skill-map.md",
       "installation_class": "shared-root-capable",
       "agent_key": "gemini",
-      "content_hash": "sha256:83fee1d5b69a1c97a3874fb749e5592fe1226936ef0f394b1fc66923e2f002e2",
+      "content_hash": "sha256:1a826c62d36e0ce618f4b8a854afac0841e472b3f3ba51493a469390ac4d3f82",
       "installed_at": "2026-06-29T16:22:53.989190+00:00",
       "delivery_mode": "copy"
     },
@@ -1985,22 +1955,12 @@
       "delivery_mode": "copy"
     },
     {
-      "skill_name": "spk-start-first-feature",
-      "source_file": "SKILL.md",
-      "installed_path": ".agents/skills/spk-start-first-feature/SKILL.md",
-      "installation_class": "shared-root-capable",
-      "agent_key": "gemini",
-      "content_hash": "sha256:4dca2ebb1a910ad8afea393d6b65c44a496f0a2991d9c893d17166d4a844b187",
-      "installed_at": "2026-06-29T16:22:54.023089+00:00",
-      "delivery_mode": "copy"
-    },
-    {
       "skill_name": "spk-start-here",
       "source_file": "SKILL.md",
       "installed_path": ".agents/skills/spk-start-here/SKILL.md",
       "installation_class": "shared-root-capable",
       "agent_key": "gemini",
-      "content_hash": "sha256:7a67b6ea1c2ed408e4bf7a5206fdd40b7ba5674cace74ce47d591a3a3395bdb9",
+      "content_hash": "sha256:a7d8c66cad80d889bf682a4acf47112a65b259be1f89b35812eacf601b73f6da",
       "installed_at": "2026-06-29T16:22:54.025249+00:00",
       "delivery_mode": "copy"
     },
@@ -2962,6 +2922,46 @@
       "agent_key": "claude",
       "content_hash": "sha256:d9f6216f0270fb768ae1b94580d087bdf96158a7c1775c743d0764a16527e2fe",
       "installed_at": "2026-10-14T10:48:24.607062+00:00",
+      "delivery_mode": "copy"
+    },
+    {
+      "skill_name": "spk-start-first-mission",
+      "source_file": "SKILL.md",
+      "installed_path": ".agents/skills/spk-start-first-mission/SKILL.md",
+      "installation_class": "shared-root-capable",
+      "agent_key": "codex",
+      "content_hash": "sha256:2d0e88c5e29d51d5f6e62f48ea0560758ebc63095821167613275afe6299755b",
+      "installed_at": "2026-11-23T18:15:32.283179+00:00",
+      "delivery_mode": "copy"
+    },
+    {
+      "skill_name": "spk-start-first-mission",
+      "source_file": "SKILL.md",
+      "installed_path": ".agents/skills/spk-start-first-mission/SKILL.md",
+      "installation_class": "shared-root-capable",
+      "agent_key": "cursor",
+      "content_hash": "sha256:2d0e88c5e29d51d5f6e62f48ea0560758ebc63095821167613275afe6299755b",
+      "installed_at": "2026-11-23T18:15:32.283179+00:00",
+      "delivery_mode": "copy"
+    },
+    {
+      "skill_name": "spk-start-first-mission",
+      "source_file": "SKILL.md",
+      "installed_path": ".agents/skills/spk-start-first-mission/SKILL.md",
+      "installation_class": "shared-root-capable",
+      "agent_key": "gemini",
+      "content_hash": "sha256:2d0e88c5e29d51d5f6e62f48ea0560758ebc63095821167613275afe6299755b",
+      "installed_at": "2026-11-23T18:15:32.283179+00:00",
+      "delivery_mode": "copy"
+    },
+    {
+      "skill_name": "spk-start-first-mission",
+      "source_file": "SKILL.md",
+      "installed_path": ".claude/skills/spk-start-first-mission/SKILL.md",
+      "installation_class": "native-root-required",
+      "agent_key": "claude",
+      "content_hash": "sha256:2d0e88c5e29d51d5f6e62f48ea0560758ebc63095821167613275afe6299755b",
+      "installed_at": "2026-11-23T18:15:32.283179+00:00",
       "delivery_mode": "copy"
     }
   ]

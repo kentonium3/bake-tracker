@@ -6,7 +6,7 @@ detailed workflows or aliases while new public operating skills use `spk-*`.
 ## Start
 
 - `spk-start-here`: first route for users and agents.
-- `spk-start-first-feature`: first mission walkthrough.
+- `spk-start-first-mission`: first mission walkthrough.
 - `spk-start-command-map`: command-to-skill map.
 - `spk-start-agent-surface`: host/surface compatibility.
 
@@ -41,13 +41,6 @@ detailed workflows or aliases while new public operating skills use `spk-*`.
 - `spk-admin-agent-config`: agent setup.
 - `spk-admin-upgrade`: upgrade and migrations.
 - `spk-admin-git-workflow`: git and worktree workflows.
-
-## Team
-
-- `spk-team-auth`: auth and accounts.
-- `spk-team-sync`: tracker sync (local pull/push/run, hosted binding).
-- `spk-team-tracker`: tracker workflows.
-- `spk-team-connectors`: connector integrations.
 
 ## Charter
 

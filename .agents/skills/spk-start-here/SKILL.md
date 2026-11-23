@@ -37,13 +37,12 @@ the smallest useful workflow.
 ## First Route
 
 - New project or broken install: use `spk-admin-setup-doctor`.
-- New feature from scratch: use `spk-start-first-feature`.
+- New Mission from scratch: use `spk-start-first-mission`.
 - User wants a command list: use `spk-start-command-map`.
 - User asks "will this work in Codex or Claude?": use `spk-start-agent-surface`.
 - Existing mission needs advancement: use `spk-run-next`.
 - Multi-mission or multi-repo program: use `spk-run-program-orchestrate`.
 - Review or approval work: use `spk-run-review-wp`, then `spk-gate-accept`.
-- Team, SaaS, tracker, or sync concern: use `spk-team-sync` or `spk-team-tracker`.
 - Charter or governance concern: use the `spk-charter-*` family.
 - Engineering practice (bulk edit, visuals, code reduction): use the `spk-practice-*` family.
 - Visual explanation or diagram request: use `spk-practice-show-me`.

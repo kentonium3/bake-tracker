@@ -21,9 +21,8 @@ Families:
 - `spk-mission-*`: authoring mission artifacts before runtime execution.
 - `spk-run-*`: runtime advancement, program orchestration, implementation,
   review, and blockers.
-- `spk-gate-*`: accept, merge, mission review, and retrospectives.
+- `spk-gate-*`: accept, consolidate, mission review, and retrospectives.
 - `spk-admin-*`: setup, configuration, upgrades.
-- `spk-team-*`: auth, sync, tracker, connectors.
 - `spk-charter-*`: charter governance, glossary, SPDD, profiles.
 - `spk-practice-*`: bulk-edit policy, visual communication, semantic
   compression.
@@ -38,5 +37,5 @@ Use the reference map for the complete inventory:
 ## Rule
 
 Choose the narrowest matching skill. If multiple skills match, start at the
-earliest lifecycle family: start, mission, run, gate, admin/team, charter,
+earliest lifecycle family: start, mission, run, gate, admin, charter,
 practice, integrate, meta.
