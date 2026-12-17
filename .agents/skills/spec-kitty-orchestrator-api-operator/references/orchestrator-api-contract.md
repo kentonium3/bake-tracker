@@ -160,6 +160,8 @@ spec-kitty orchestrator-api start-implementation \
 | `dangerous_flags` | list | Any dangerous flags the agent has enabled |
 | `tool_restrictions` | string or null | optional | Tools the agent is permitted to use |
 
+(contract >= 1.35.0) The claim records `policy_metadata.agent` = `--actor`. The `agent` key (and `shell_pid` / `shell_pid_created_at`) is reserved for the claimant: a `--policy` key of that name is dropped and never names the claimant.
+
 **Data fields:**
 
 | Field | Type | Description |
@@ -178,6 +180,7 @@ spec-kitty orchestrator-api start-implementation \
 | `POLICY_METADATA_REQUIRED` | `--policy` missing or incomplete |
 | `WP_ALREADY_CLAIMED` | Another actor has already claimed this WP |
 | `TRANSITION_REJECTED` | Guard failure (dependency not met, invalid state) |
+| `LANE_ALLOCATION_FAILED` | Workspace allocation or resolution failed; for a planning-lane WP (>= 1.32.0) a refusal whose own code the contract does not register carries it in `data.workspace_error_code` (`PLANNING_CHECKOUT_MISSING`, `WRITE_CHECKOUT_*`), and a failure with no code is named in `data.error_type` |
 
 ---
 
@@ -216,7 +219,7 @@ spec-kitty orchestrator-api start-review \
 | Code | Cause |
 |------|-------|
 | `POLICY_METADATA_REQUIRED` | `--policy` missing or incomplete |
-| `TRANSITION_REJECTED` | WP is not in `for_review` lane or guard checks failed |
+| `TRANSITION_REJECTED` | WP is not in `for_review` lane or guard checks failed; on the planning-lane stamp path (>= 1.32.0) a workspace-resolution failure is also reported here, with `data.workspace_error_code` or `data.error_type` |
 
 ---
 
@@ -271,7 +274,7 @@ spec-kitty orchestrator-api transition \
 
 | Code | Cause |
 |------|-------|
-| `TRANSITION_REJECTED` | Guard failure or invalid lane transition |
+| `TRANSITION_REJECTED` | Guard failure or invalid lane transition; on the planning-lane stamp path (>= 1.32.0) a workspace-resolution failure is also reported here, with `data.workspace_error_code` or `data.error_type` |
 | `POLICY_METADATA_REQUIRED` | Run-affecting lane without `--policy` |
 
 **Usage notes:**
@@ -279,6 +282,8 @@ spec-kitty orchestrator-api transition \
 - Use `--force` only for recovery from known-bad state, never in normal flow
 - Use `--note` to record reasoning for audit trail
 - Use `--review-ref` when transitioning from `for_review` or `approved` back to `in_progress` or `planned` (review rollback guard)
+- (contract >= 1.35.0) `--to planned` releases the runtime claim (`agent` / `shell_pid` / `shell_pid_created_at`) and clears the review override, as `move-task --to planned` does; the implementer of record is kept
+- (contract >= 1.35.0) `--to claimed` records `policy_metadata.agent` = `--actor`; that key is reserved for the claimant, and a `--policy` key of that name is dropped
 
 ---
 
@@ -310,7 +315,9 @@ spec-kitty orchestrator-api append-history \
 
 ## 8. accept-mission
 
-Mark a mission as accepted. All work packages must be `approved` or `done`.
+**Experimental (contract >= 1.37.0):** labelled only; it runs without an opt-in and moves no branch.
+
+Mark a Mission as accepted. Every work package must be `approved`, `done`, or (contract >= 1.35.0) `canceled` with operator provenance.
 
 ```bash
 spec-kitty orchestrator-api accept-mission --mission TEXT --actor TEXT
@@ -329,6 +336,7 @@ spec-kitty orchestrator-api accept-mission --mission TEXT --actor TEXT
 |-------|------|-------------|
 | `accepted` | bool | True if mission was accepted |
 | `accepted_wps` | list[string] | WPs counted by mission acceptance (`approved` plus `done`) |
+| `canceled_wps` | list[string] | (contract >= 1.35.0) WPs canceled with operator provenance, accepted as descoped |
 | `approved_wps` | list[string] | Review-passed WPs still awaiting merge/integration |
 | `done_wps` | list[string] | WPs already merged/integrated |
 | `merge_pending_wps` | list[string] | Alias of `approved_wps`; WPs accepted-ready but not done |
@@ -337,7 +345,7 @@ spec-kitty orchestrator-api accept-mission --mission TEXT --actor TEXT
 
 | Code | Cause |
 |------|-------|
-| `MISSION_NOT_READY` | One or more WPs are not `approved` or `done`, OR (contract >= 1.7.0) the host readiness verdict (`collect_feature_summary(..., strict_metadata=True).ok`) is `False` -- a pending/failing acceptance matrix, missing/corrupt `lanes.json`, target-branch mismatch, unmet path convention, dirty working tree, etc., OR (contract >= 1.21.0) an approved WP has no implementation evidence or no independent review (codes in `data.evidence_error_codes`, below) |
+| `MISSION_NOT_READY` | One or more WPs are not at an acceptable ending (`approved`, `done`, or, from contract 1.35.0, `canceled` with operator provenance), OR (contract >= 1.7.0) the host readiness verdict (`collect_feature_summary(..., strict_metadata=True).ok`) is `False` -- a pending/failing acceptance matrix, missing/corrupt `lanes.json`, target-branch mismatch, unmet path convention, dirty working tree, etc., OR (contract >= 1.21.0) an approved WP has no implementation evidence or no independent review (codes in `data.evidence_error_codes`, below) |
 
 **Error data (readiness-verdict refusal, contract >= 1.7.0):**
 
@@ -361,7 +369,7 @@ topology. The message is in `data.errors`; the readiness fields above are absent
 | `IMPLEMENTATION_MISSING` | The WP's evidence window holds no change to its `owned_files` (Mission files the CLI writes itself never count) | Commit the change and have it reviewed and approved again; for a WP that owes none, the host `accept` / `consolidate --attest-no-implementation <WP> --attest-reason "<why>"` |
 | `REVIEW_NOT_INDEPENDENT` | The approver is not provably another identity than the implementer: same tool and no model or profile recorded on both sides that differs, or an identity not recorded (a `user` placeholder included) | A reviewer with another identity approves it (`--agent <tool>:<model>:<profile>`); no attestation lifts it |
 | `IMPLEMENTATION_UNREADABLE` | The evidence window cannot be diffed (a lane branch or the planning commit is gone). An absent lane branch is reported as absent, with its own cause | Restore or fetch actual recorded lane history and the planning commit where they existed. Local refs, including sibling presence, do not prove the missing lane ever existed; never manufacture its window from target-branch work. No local lane refs is also consistent with target-branch execution, pruning or an incomplete fetch. The verified PR-merge route (`accept --mode pr --merge-commit <sha>`) stays available under its existing checks. Without that landing or a lane window to restore, escalate [#7120](https://github.com/spec-kitty/spec-kitty/issues/7120) instead of retrying that window. |
-| `EVIDENCE_WINDOW_UNCOMPUTABLE` | `lanes.json` records no planning commit, or the WP is in no lane | Re-run `spec-kitty agent mission finalize-tasks` |
+| `EVIDENCE_WINDOW_UNCOMPUTABLE` | `lanes.json` records no planning commit, or the WP is in no lane; or (#7860) for a planning WP of a default Mission that has not landed, the commit on the Mission branch that introduced its claim cannot be proven (no window-opening status event is recorded, or no single commit introduced it) | Re-run `spec-kitty agent mission finalize-tasks` for the first two causes. For the planning-window cause, start a new evidence window with the restart steps the refusal prints (reopen with `move-task --to planned --review-feedback-file`, claim with `agent action implement`, a second reopen and claim only when a claim event is recorded, then commit, review and approve again); see `docs/migrations/planning-lane-write-branch.md` |
 | `OWNERSHIP_UNRESOLVED` | (contract >= 1.23.0) The WP's `owned_files` cannot be read: its task file or the `tasks/` directory is missing or unreadable (an authored empty list is not this case) | Restore the task file or run from the owning checkout, re-run; no attestation lifts it |
 
 A `single_branch` Mission keeps emitting the `SINGLE_BRANCH_*` aliases of the same meaning
@@ -379,8 +387,8 @@ still refused with `MISSION_NOT_READY`.
 
 **Usage notes:**
 
-- Always call `mission-state` first to verify every WP is in `approved` or `done`
-- This is a guard-protected operation; it will reject if any WP is not `approved` or `done`, or if the host readiness verdict is not passing
+- Always call `mission-state` first to verify every WP is `approved`, `done`, or `canceled` with operator provenance
+- This is a guard-protected operation; it will reject if any WP is not at an acceptable ending (`approved`, `done`, or, from contract 1.35.0, `canceled` with operator provenance), or if the host readiness verdict is not passing
 - `accept-mission` does not move WPs from `approved` to `done`; merge owns that transition
 
 
@@ -389,6 +397,12 @@ still refused with `MISSION_NOT_READY`.
 ## 9. consolidate-mission
 
 Merge all work packages for a mission into the target branch.
+
+**Experimental, opt-in only (contract >= 1.37.0).** Without `SPEC_KITTY_ORCHESTRATOR_EXPERIMENTAL`
+set to a truthy value (`1`, `true`, `yes`, `y`, `on`), the verb refuses `UNSUPPORTED_CAPABILITY`
+before any repository read, for every flag and strategy. `data` carries `capability`,
+`experimental`, `opt_in_env` and `host_command` (`spec-kitty consolidate --mission <m>`, the
+supported route).
 
 ```bash
 spec-kitty orchestrator-api consolidate-mission \
@@ -413,6 +427,30 @@ spec-kitty orchestrator-api consolidate-mission \
 | `target_branch` | string | Branch merged into |
 | `strategy` | string | Merge strategy that was used |
 | `worktree_removed` | bool | Whether worktrees were cleaned up |
+
+**Preflight refusal codes (`PREFLIGHT_FAILED`, in `data.preflight_error_code` / `data.preflight_error_codes`):**
+checked before the first lane is merged, so no branch moves (this command has no rollback and no
+attestation flag). Besides the evidence codes listed under `accept-mission`:
+
+| Code | Contract | Meaning | What to do |
+|------|----------|---------|------------|
+| `LANE_MOVED_AFTER_APPROVAL` | >= 1.10.0 | A lane holds a content commit made after review approved it | Move the WP back for review, approve it again, re-run |
+| `APPROVAL_STAMP_MISSING` | >= 1.10.0 | An approved WP records no lane head | Move it back for review and approve again, or attest with the host `spec-kitty consolidate --attest-approved-reviewed` |
+| `APPROVAL_STAMP_NOT_ON_LANE` | >= 1.10.0 | The approval names a commit no longer on the lane (the lane was rewritten) | Move the WP back for review, approve it again, re-run |
+| `RESOLUTION_MERGE_UNREVIEWED` | >= 1.31.0 | A merge on an approved lane carries content of its own (a hand conflict resolution, or a merge inside a canceled WP's window) and no review approval of the lane reaches it | Run the printed send-back (`move-task <WP> --to in_progress --mission <mission>`; a done WP needs `--force --note "<why>"`), resolve if needed (`implement <WP> --mission <mission> --incorporate <lane> --agent <agent>` brings the sibling in at its approval stamp), `for_review`, an independent approval that reaches the merge, re-run; for a canceled WP's window, rebuild the lane. No attestation lifts it |
+| `OTHER_MISSION_STATUS_CHANGED` | >= 1.33.0 | The Mission branch or a lane changes another Mission's `status.json` or `status.events.jsonl` relative to the target; a landing writes only its own Mission's status | Restore each named file on the Mission branch or lane from the target (`git checkout <target> -- <path>`), commit, re-run; a Mission stacked on another Mission's branch lands with `spec-kitty consolidate` instead |
+| `OTHER_MISSION_CHANGE_UNAUTHORIZED` | >= 1.36.0 | The Mission branch or a lane changes another Mission's other files (under `kitty-specs/<other>/`) outside the `owned_files` of the approved work packages that carry the change | Undo the change on the lane (or Mission branch) and have the work package reviewed again, or declare the path in the `owned_files` of the work package that makes it and have it reviewed again; the message prints the commands; then re-run |
+
+When a lane is stale (a sibling lane consolidated ahead of it changed the same file),
+`data.errors` carries the same re-review route the host `consolidate` prints (contract >= 1.31.0
+for an approved lane). Earlier lanes stay consolidated into the Mission branch on this path.
+
+**Teardown refusal code (`PREFLIGHT_FAILED`, in `data.teardown_error_code`):** the landing
+succeeded and stands; only the cleanup after it refused, and the mission branch was kept.
+
+| Code | Contract | Meaning | What to do |
+|------|----------|---------|------------|
+| `COORD_MOVED_AFTER_LANDING` | >= 1.9.0; >= 1.34.0 also a commit another writer made during the call (#7940) | The mission branch holds a commit this call did not make. `data.errors` names the commits that rode into the landing unreviewed apart from later ones, and ends with `Error code: COORD_MOVED_AFTER_LANDING.` | Review a carried commit's content on the target and revert what does not belong; land a later commit if it belongs on the target; then delete the branch |
 
 **Usage notes:**
 
@@ -447,8 +485,19 @@ No `--policy` is required: the command mutates nothing.
 | `workspace_path` | The WP's lane worktree path (not guaranteed to exist for a never-started WP) |
 | `prompt_path` | WP markdown prompt file |
 | `lane_id` / `lane_branch` / `lane_base_ref` | Present when the WP is lane-assigned |
+| `workspace_error_code` | Failure only (>= 1.32.0): the refusal's own code when it is not a registered contract code, e.g. `PLANNING_CHECKOUT_MISSING` or `WRITE_CHECKOUT_*` |
+| `error_type` | Failure only (>= 1.32.0): names a workspace-resolution failure that has no code (an unreadable `meta.json`, a WP that cannot be resolved) |
 
-**Failure codes:** `MISSION_NOT_FOUND`, `WP_NOT_FOUND`.
+For a planning-lane WP (contract >= 1.32.0) the workspace is resolved: a default
+Mission's planning WP resolves to the Mission-branch checkout (the coordination
+worktree) and the Mission branch before the Mission lands. A Mission branch no
+checkout holds refuses with `PLANNING_CHECKOUT_MISSING` in
+`data.workspace_error_code`; the remedy is
+`spec-kitty doctor coordination --mission <slug> --fix`.
+
+**Failure codes:** `MISSION_NOT_FOUND`, `WP_NOT_FOUND`, `LANE_ALLOCATION_FAILED`
+(>= 1.32.0, planning-lane WP; the real code is in `data.workspace_error_code`,
+else `data.error_type`).
 
 ---
 
@@ -905,7 +954,7 @@ transition — it never invokes the WP-loop or `next` engines.
 | `CONTRACT_VERSION_MISMATCH` | contract-version | Provider version too old |
 | `INVALID_MISSION` | all mission-scoped commands | `--mission` is not a safe path segment (`..`, a separator, a leading dot, non-ASCII); refused before any path join |
 | `MISSION_NOT_FOUND` | mission-state, list-ready | Unknown mission slug |
-| `MISSION_NOT_READY` | accept-mission | Not all WPs are approved/done, or (contract >= 1.7.0) the host readiness verdict is not passing, or (contract >= 1.21.0) the implementation-evidence check refuses (`data.evidence_error_codes`) |
+| `MISSION_NOT_READY` | accept-mission | Not every WP is approved, done, or (contract >= 1.35.0) canceled with operator provenance, or (contract >= 1.7.0) the host readiness verdict is not passing, or (contract >= 1.21.0) the implementation-evidence check refuses (`data.evidence_error_codes`) |
 | `WORKFLOW_EVIDENCE_REQUIRED` | transition | A terminal transition lacks its required structured workflow evidence; the current host derives those facts instead of returning this code, but the contract registers it |
 | `POLICY_METADATA_REQUIRED` | start-implementation, start-review, transition | Missing or incomplete policy JSON |
 | `POLICY_VALIDATION_FAILED` | start-implementation, start-review, transition | Policy JSON invalid or contains secret-like values |
@@ -921,7 +970,7 @@ transition — it never invokes the WP-loop or `next` engines.
 | `SAFE_COMMIT_NOT_A_WORKTREE` | append-history | Safe commit target is not a git worktree |
 | `SAFE_COMMIT_PROTECTED_BRANCH` | append-history | Safe commit refused a protected branch |
 | `SAFE_COMMIT_RECOVERY_FAILED` | append-history | Safe commit created or attempted a commit but could not restore caller staging |
-| `TRANSITION_REJECTED` | start-implementation, start-review, transition | Guard failure or invalid transition |
+| `TRANSITION_REJECTED` | start-implementation, start-review, transition | Guard failure or invalid transition; on the planning-lane stamp path of `start-review` / `transition` (>= 1.32.0) a workspace-resolution failure, with `data.workspace_error_code` or `data.error_type` |
 | `BOOKKEEPING_FAILED` | start-implementation, start-review, transition | The transactional status write refused; `data.bookkeeping_error_code` carries the refusal's own code (`BOOKKEEPING_LOCK_TIMEOUT` is retryable, `BOOKKEEPING_POLICY_REFUSED` / `COORD_STATUS_SURFACE_DIVERGED` need an operator) |
 | `WP_ALREADY_CLAIMED` | start-implementation, start-review | Another actor owns the WP |
 | `MISSION_ALREADY_EXISTS` | specify | Delegate mission-creation call refused a duplicate (typed `MissionAlreadyExistsError` signal, #3861) |
@@ -970,8 +1019,8 @@ transition — it never invokes the WP-loop or `next` engines.
 | `WP_NOT_FOUND` | resolve-workspace, start-implementation, start-review, transition, append-history | Work package ID does not exist in the mission |
 | `PREFLIGHT_FAILED` | consolidate-mission | Preflight checks failed before merge (target-branch/git-state errors, or a `RuntimeError` from the lane-consolidation step); an approval-bound or (contract >= 1.21.0) implementation-evidence refusal carries its codes in `data.preflight_error_code` / `data.preflight_error_codes` |
 | `UNSUPPORTED_STRATEGY` | consolidate-mission | Requested `--strategy` is not one of `merge`, `squash`, `rebase` |
-| `LANE_ALLOCATION_FAILED` | start-implementation, transition | Lane worktree allocation failed (dirty reuse, a dependency-lane consolidation conflict, or an unhonorable base) |
-| `ANCESTRY_NOT_ESTABLISHED` | start-implementation, transition | The recorded planning commit or an approved dependency lane's tip is not (yet) a git ancestor of the claimed workspace's HEAD, even after self-heal re-ran the reuse-path merges |
+| `LANE_ALLOCATION_FAILED` | start-implementation, resolve-workspace, transition | Lane worktree allocation failed (dirty reuse, a dependency-lane consolidation conflict, or an unhonorable base); since 1.32.0 also a planning-lane workspace-resolution failure on `start-implementation` / `resolve-workspace`, with the refusal's own unregistered code in `data.workspace_error_code` (`PLANNING_CHECKOUT_MISSING`, `WRITE_CHECKOUT_*`) or, with no code, `data.error_type` |
+| `ANCESTRY_NOT_ESTABLISHED` | start-implementation, transition | The recorded planning commit or an approved dependency lane's tip is not (yet) a git ancestor of the claimed workspace's HEAD, even after self-heal re-ran the reuse-path merges; `data.cause` carries the self-heal failure (#3763, `missing_refs: []`) or, with `data.cause.error_code` `EXECUTION_MODE_DRIFT`, a `planning_artifact` work package still in a code lane of `lanes.json` (#7978) |
 | `STATUS_LOCK_HELD` | start-implementation | The single_branch write-checkout claim lock stayed held by another claimant past its bound (contract 1.13.0); retry |
 | `SAFE_COMMIT_PATH_POLICY` | append-history | Safe commit refused to stage a path under `.worktrees/` from the primary repo root before mutating the index |
 | `SAFE_COMMIT_DIRECTORY_ARGUMENT` | append-history | Safe commit refused a directory path before writing anything — it commits an exact file set, so the request takes the expanded files or fails whole, and `data.offending_path` names the path (contract 1.22.0) |
@@ -980,10 +1029,11 @@ transition — it never invokes the WP-loop or `next` engines.
 | `SAFE_COMMIT_INDEX_RESIDUE` | append-history | An index-deletion commit DID land (`commit_sha`), but the real index still stages a committed path; a `SAFE_COMMIT_RECOVERY_FAILED` refinement (contract 1.14.0) |
 | `SAFE_COMMIT_STAGED_TREE_UNCHANGED` | append-history | The staged tree scoped to the requested paths matches HEAD, so the safe commit has nothing to record |
 | `SAFE_COMMIT_UNREQUESTED_PATHS` | append-history | A pre-commit hook that re-stages every modified tracked file swept the operator's other modified tracked files into the commit, which DID land (`commit_sha`), so it carries paths the operation never requested; the real index is re-synced for those paths before the refusal; a `SAFE_COMMIT_RECOVERY_FAILED` refinement (contract 1.15.0) |
+| `COMMIT_SIGNING_UNAVAILABLE` | append-history | `commit.gpgsign` is true and the signer cannot sign without a prompt; safe commit refused before anything was staged or committed; unlock the signer or run `git config commit.gpgsign false` in the repository (contract 1.38.0) |
 | `STATUS_READ_PATH_NOT_FOUND` | all mission-scoped commands | Coord topology with a stale/unaddressable primary surface (fail-closed read-path guard fired; carries coord/primary candidates) |
 | `RUNTIME_BLOCKED` | next | The native runtime reported a blocked outcome; the typed payload explains why and the exit code is nonzero |
 | `RUNTIME_NEXT_FAILED` | next | The native step, prompt or request was refused; the exit code is nonzero |
-| `UNSUPPORTED_CAPABILITY` | contract-version | `--require-capability` names a capability the Python delivery profile does not register; `data.capability` names it |
+| `UNSUPPORTED_CAPABILITY` | contract-version, consolidate-mission | `--require-capability` names a capability the Python delivery profile does not support (unregistered, or gated experimental without the opt-in); or (contract >= 1.37.0) `consolidate-mission` ran without `SPEC_KITTY_ORCHESTRATOR_EXPERIMENTAL`; `data.capability` names it |
 
 <!-- orchestrator-error-codes:end -->
 
@@ -1033,7 +1083,7 @@ spec-kitty orchestrator-api transition \
   --evidence-json '{"review":{"reviewer":"reviewer-bot","verdict":"approved","reference":"PR #42"}}' \
   --note "Approved in PR #42"
 
-# 9. When all WPs are approved or done, accept and merge
+# 9. When every WP is approved, done, or canceled with operator provenance, accept and merge
 spec-kitty orchestrator-api accept-mission --mission 017-my-mission --actor "ci-bot"
 spec-kitty orchestrator-api consolidate-mission --mission 017-my-mission --strategy squash --push
 ```
