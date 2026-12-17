@@ -72,8 +72,8 @@ results. No command returns prose or mixed text/JSON.
 | `start-review` | Claim a WP for review (for_review -> in_review) | Yes |
 | `transition` | Explicit single lane change | Yes |
 | `append-history` | Add note to WP activity log | Yes |
-| `accept-mission` | Mark mission as accepted without closing approved WPs | Yes |
-| `consolidate-mission` | Merge lane branches into the mission branch, then land the mission branch | Yes |
+| `accept-mission` | Mark mission as accepted without closing approved WPs (experimental, contract >= 1.37.0) | Yes |
+| `consolidate-mission` | Merge lane branches into the mission branch, then land the mission branch (experimental, opt-in only, contract >= 1.37.0) | Yes |
 
 ### Policy Metadata (Required for Run-Affecting Lanes)
 
@@ -125,9 +125,10 @@ returns `POLICY_VALIDATION_FAILED`.
 | `POLICY_VALIDATION_FAILED` | Policy JSON invalid or contains secrets |
 | `USAGE_ERROR` | CLI usage or missing required arguments |
 | `DEPENDENCIES_NOT_SATISFIED` | WP dependencies do not permit the requested transition |
-| `MISSION_NOT_READY` | Not all WPs approved or done |
+| `MISSION_NOT_READY` | Not every WP is approved, done, or (contract >= 1.35.0) canceled with operator provenance |
 | `PREFLIGHT_FAILED` | Worktree dirty, target diverged, or missing WPs |
 | `UNSUPPORTED_STRATEGY` | Merge strategy not in {merge, squash, rebase} |
+| `UNSUPPORTED_CAPABILITY` | `--require-capability` names an unsupported verb, or (contract >= 1.37.0) `consolidate-mission` ran without `SPEC_KITTY_ORCHESTRATOR_EXPERIMENTAL` set; `data.host_command` names the supported route |
 
 ---
 
@@ -142,6 +143,20 @@ Check that `api_version` matches your orchestrator's expected version and
 `CONTRACT_VERSION_MISMATCH` error means the orchestrator must be updated.
 
 **Rule:** Always call `contract-version` at orchestrator startup.
+
+### Experimental verbs (contract >= 1.37.0)
+
+`consolidate-mission` and `accept-mission` are experimental: outside the supported release
+envelope. Use them only on purpose.
+
+- `consolidate-mission` is **gated**. Without `SPEC_KITTY_ORCHESTRATOR_EXPERIMENTAL` set to a
+  truthy value (`1`, `true`, `yes`), it refuses `UNSUPPORTED_CAPABILITY` before it reads the
+  repository, whatever its flags. The supported route is the host command
+  `spec-kitty consolidate --mission <slug>`, which `data.host_command` names.
+- `accept-mission` is **labelled** only: it runs, and it moves no branch.
+- `data.delivery_profile.experimental` reports `opt_in_env`, `opted_in`, `refused` and
+  `labelled`; `supported` omits a refused verb, and
+  `contract-version --require-capability consolidate-mission` refuses without the opt-in.
 
 ---
 
@@ -278,18 +293,21 @@ use it when there is an external review artifact to record.
 spec-kitty orchestrator-api append-history \
   --mission <slug> --wp WP01 --actor "ci-bot" --note "Tests passed"
 
-# Accept mission (validates all WPs are approved or done via dependency graph)
+# Accept mission (validates every WP in the dependency graph is approved, done, or canceled with operator provenance)
 spec-kitty orchestrator-api accept-mission --mission <slug> --actor "ci-bot"
 
-# Merge mission
-spec-kitty orchestrator-api consolidate-mission \
+# Consolidate the mission: use the host command (supported route)
+spec-kitty consolidate --mission <slug>
+
+# Experimental only, opt-in required (contract >= 1.37.0)
+SPEC_KITTY_ORCHESTRATOR_EXPERIMENTAL=1 spec-kitty orchestrator-api consolidate-mission \
   --mission <slug> --target main --strategy squash --push
 ```
 
 `accept-mission` returns `MISSION_NOT_READY` if any WP from the dependency
-graph is not `approved` or `done`.
+graph is not `approved`, `done`, or (contract >= 1.35.0) `canceled` with operator provenance.
 
-Once every WP is `approved`/`done`, `accept-mission` (contract >= 1.7.0) ALSO
+Once every WP is at an acceptable ending, `accept-mission` (contract >= 1.7.0) ALSO
 applies the host readiness verdict — the same `collect_feature_summary(...,
 strict_metadata=True)` check the `accept` CLI runs (a pending/failing
 acceptance matrix, a missing/corrupt `lanes.json`, a dirty working tree,
@@ -306,7 +324,7 @@ still refused.
 `merge_pending_wps`. It does not move WPs from `approved` to `done`; merge owns
 that transition.
 
-`consolidate-mission` runs **4 preflight checks** before merging:
+Once opted in, `consolidate-mission` runs **4 preflight checks** before merging:
 1. All expected WPs have worktrees
 2. All worktrees are clean (no uncommitted changes)
 3. Target branch is not behind origin
